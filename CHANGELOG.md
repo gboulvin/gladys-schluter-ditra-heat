@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-13
+
 ### Added
 
 - Schluter DITRA-HEAT-E-WiFi thermostats through the Schluter cloud: floor temperature, setpoint (settable) and heating state, one device per thermostat.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, weather provider and example scene entries.
 
-[Unreleased]: https://github.com/gboulvin/gladys-schluter-ditra-heat/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-schluter-ditra-heat/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-schluter-ditra-heat/releases/tag/v1.1.0
