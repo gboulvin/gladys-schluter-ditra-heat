@@ -16,6 +16,10 @@ the notes of the version's GitHub Release.
 - Scene trigger `heating_changed`, scene actions `set_target_temperature` and `refresh_thermostats`, dashboard widget `floor_status`, and a "Test the connection" button.
 - Manifest, documentation and cover in English, French, German and Spanish.
 
+### Fixed
+
+- Manifest: the e-mail field is of type `string` (the store rejected `text`).
+
 ### Removed
 
 - The template demo devices, weather provider and example scene entries.
