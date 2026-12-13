@@ -7,7 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { DEVICE_BLUEPRINTS, SCENE_TRIGGER_KEYS } from '../src/devices/index.js';
+import { HEATING_CHANGED_TRIGGER } from '../src/devices/index.js';
 import { SCENE_ACTIONS } from '../src/scenes.js';
 import { WIDGETS } from '../src/widgets.js';
 import { DEFAULT_CONFIG } from '../src/config.js';
@@ -30,7 +30,8 @@ const allFields = [
 ];
 
 // Actions registered outside the blueprints (see index.js).
-const REGISTRY_LEVEL_ACTIONS = ['identify'];
+const REGISTRY_LEVEL_ACTIONS = ['test_connection'];
+const SCENE_TRIGGER_KEYS = [HEATING_CHANGED_TRIGGER];
 
 // Manifest fields older Gladys releases reject as unknown, with the first
 // release accepting them. The store validator refuses a manifest whose
@@ -58,10 +59,7 @@ function isAtLeast(version, required) {
 }
 
 test('every manifest action has a registered handler', () => {
-  const handled = new Set([
-    ...DEVICE_BLUEPRINTS.flatMap((bp) => Object.keys(bp.actions ?? {})),
-    ...REGISTRY_LEVEL_ACTIONS,
-  ]);
+  const handled = new Set([...REGISTRY_LEVEL_ACTIONS]);
   for (const action of manifest.actions ?? []) {
     assert.ok(handled.has(action.key), `manifest action "${action.key}" has no handler`);
   }
@@ -82,7 +80,7 @@ test('declaring catalog categories requires Gladys >= 4.86.0', () => {
 
 test('declaring scene triggers, scene actions or widgets requires Gladys >= 5.1.0', () => {
   const declared = CAPABILITY_FIELDS.filter((field) => manifest[field] !== undefined);
-  assert.ok(declared.length > 0, 'the template demonstrates the capability fields');
+  assert.ok(declared.length > 0);
   assert.ok(
     isAtLeast(minGladysVersion(), CAPABILITY_MIN_GLADYS_VERSION),
     `${declared.join(', ')} requires gladys_version >= 5.1.0, got "${manifest.gladys_version}"`,
@@ -201,4 +199,22 @@ test('field placeholders are multi-language objects', () => {
     assert.equal(typeof field.placeholder, 'object', `field "${field.key}": placeholder`);
     assert.ok(field.placeholder.en, `field "${field.key}": placeholder needs an English text`);
   }
+});
+
+test('the manifest is cloud only and has every text in en, fr, de and es', () => {
+  assert.deepEqual(manifest.transports, ['cloud']);
+  const missing = [];
+  const walk = (value, path) => {
+    if (value && typeof value === 'object') {
+      if ('en' in value) {
+        for (const lang of ['en', 'fr', 'de', 'es']) {
+          if (!value[lang]) missing.push(`${path}.${lang}`);
+        }
+      } else {
+        for (const [k, v] of Object.entries(value)) walk(v, `${path}.${k}`);
+      }
+    }
+  };
+  walk(manifest, 'manifest');
+  assert.deepEqual(missing, []);
 });

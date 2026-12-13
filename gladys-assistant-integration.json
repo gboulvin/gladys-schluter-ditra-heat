@@ -3,79 +3,87 @@
   "type": "device",
   "name": "Schluter DITRA-HEAT",
   "description": {
-    "en": "Schluter DITRA-HEAT-E-WiFi thermostats (heated floor): setpoint, temperature, mode",
-    "fr": "Intégration Schluter DITRA-HEAT pour Gladys Assistant.",
-    "de": "Schluter DITRA-HEAT-Integration für Gladys Assistant.",
-    "es": "Integración de Schluter DITRA-HEAT para Gladys Assistant."
+    "en": "Control your Schluter DITRA-HEAT-E-WiFi heated floor: setpoint, temperature, heating",
+    "fr": "Pilotez votre plancher chauffant Schluter DITRA-HEAT-E-WiFi : consigne, température, chauffe",
+    "de": "Schluter DITRA-HEAT-E-WiFi Fußbodenheizung steuern: Solltemperatur, Temperatur, Heizstatus",
+    "es": "Controle su suelo radiante Schluter DITRA-HEAT-E-WiFi: consigna, temperatura y calefacción"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-schluter-ditra-heat:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-schluter-ditra-heat/main/cover.png",
   "categories": ["climate"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Schluter account",
+        "fr": "Compte Schluter",
+        "de": "Schluter-Konto",
+        "es": "Cuenta Schluter"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Use the e-mail and password of your DITRA-HEAT-E-WiFi account (the one of the Schluter-DITRA-HEAT app). They are only sent to the Schluter cloud.",
+        "fr": "Utilisez l'e-mail et le mot de passe de votre compte DITRA-HEAT-E-WiFi (celui de l'application Schluter-DITRA-HEAT). Ils ne sont envoyés qu'au cloud Schluter.",
+        "de": "Verwenden Sie E-Mail und Passwort Ihres DITRA-HEAT-E-WiFi-Kontos (wie in der Schluter-DITRA-HEAT-App). Sie gehen nur an die Schluter-Cloud.",
+        "es": "Use el correo y la contraseña de su cuenta DITRA-HEAT-E-WiFi (la de la app Schluter-DITRA-HEAT). Solo se envían a la nube de Schluter."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/schluter/",
+          "label": {
+            "en": "Home Assistant integration (reference)",
+            "fr": "Intégration Home Assistant (référence)",
+            "de": "Home-Assistant-Integration (Referenz)",
+            "es": "Integración de Home Assistant (referencia)"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "text",
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "name@example.com",
+        "fr": "nom@exemple.fr",
+        "de": "name@beispiel.de",
+        "es": "nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the Schluter cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud Schluter, en secondes (une minute minimum).",
+        "de": "Wie oft die Schluter-Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube de Schluter, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +93,210 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "heating_changed",
+      "label": {
+        "en": "Heating switched",
+        "fr": "Chauffe modifiée",
+        "de": "Heizung geschaltet",
+        "es": "Calefacción modificada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A floor thermostat started or stopped heating.",
+        "fr": "Un thermostat de plancher a démarré ou arrêté la chauffe.",
+        "de": "Ein Fußbodenthermostat hat die Heizung ein- oder ausgeschaltet.",
+        "es": "Un termostato de suelo ha iniciado o detenido la calefacción."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "on",
+              "label": {
+                "en": "Heating",
+                "fr": "Chauffe",
+                "de": "Heizt",
+                "es": "Calentando"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Idle",
+                "fr": "Repos",
+                "de": "Ruhe",
+                "es": "Reposo"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New state (on/off)",
+            "fr": "Nouvel état (on/off)",
+            "de": "Neuer Zustand (on/off)",
+            "es": "Nuevo estado (on/off)"
+          }
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Floor temperature",
+            "fr": "Température du sol",
+            "de": "Bodentemperatur",
+            "es": "Temperatura del suelo"
+          }
+        },
+        {
+          "key": "target",
+          "type": "number",
+          "label": {
+            "en": "Setpoint",
+            "fr": "Consigne",
+            "de": "Solltemperatur",
+            "es": "Consigna"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_target_temperature",
+      "label": {
+        "en": "Set the setpoint",
+        "fr": "Régler la consigne",
+        "de": "Solltemperatur setzen",
+        "es": "Fijar la consigna"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Set the target floor temperature of a thermostat.",
+        "fr": "Règle la température de consigne d'un thermostat de plancher.",
+        "de": "Setzt die Zieltemperatur eines Fußbodenthermostats.",
+        "es": "Fija la temperatura objetivo de un termostato de suelo."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          },
           "required": true
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature (°C)",
+            "fr": "Température (°C)",
+            "de": "Temperatur (°C)",
+            "es": "Temperatura (°C)"
+          },
+          "required": true,
+          "min": 5,
+          "max": 40
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "target",
+          "type": "number",
+          "label": {
+            "en": "Applied setpoint",
+            "fr": "Consigne appliquée",
+            "de": "Angewandte Solltemperatur",
+            "es": "Consigna aplicada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_thermostats",
+      "label": {
+        "en": "Refresh the thermostats",
+        "fr": "Rafraîchir les thermostats",
+        "de": "Thermostate aktualisieren",
+        "es": "Actualizar los termostatos"
+      },
+      "description": {
+        "en": "Read the Schluter cloud right now.",
+        "fr": "Lit le cloud Schluter immédiatement.",
+        "de": "Liest die Schluter-Cloud sofort.",
+        "es": "Lee la nube de Schluter ahora mismo."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "count",
+          "type": "number",
+          "label": {
+            "en": "Thermostats found",
+            "fr": "Thermostats trouvés",
+            "de": "Gefundene Thermostate",
+            "es": "Termostatos encontrados"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "floor_status",
+      "label": {
+        "en": "Heated floor",
+        "fr": "Plancher chauffant",
+        "de": "Fußbodenheizung",
+        "es": "Suelo radiante"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Floor temperature, setpoint and heating state of each thermostat.",
+        "fr": "Température du sol, consigne et état de chauffe de chaque thermostat.",
+        "de": "Bodentemperatur, Sollwert und Heizstatus jedes Thermostats.",
+        "es": "Temperatura del suelo, consigna y estado de calefacción de cada termostato."
+      },
+      "icon": "thermometer",
+      "action_timeout_seconds": 30
     }
   ]
 }

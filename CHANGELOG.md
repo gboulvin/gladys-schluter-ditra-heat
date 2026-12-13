@@ -12,6 +12,12 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Schluter DITRA-HEAT integration, created from the Gladys JavaScript template.
+- Schluter DITRA-HEAT-E-WiFi thermostats through the Schluter cloud: floor temperature, setpoint (settable) and heating state, one device per thermostat.
+- Scene trigger `heating_changed`, scene actions `set_target_temperature` and `refresh_thermostats`, dashboard widget `floor_status`, and a "Test the connection" button.
+- Manifest, documentation and cover in English, French, German and Spanish.
+
+### Removed
+
+- The template demo devices, weather provider and example scene entries.
 
 [Unreleased]: https://github.com/gboulvin/gladys-schluter-ditra-heat/commits/main

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#1f2a37"/>
+  <rect y="360" width="800" height="174" fill="#2b3a4a"/>
+  <g fill="none" stroke="#f26b21" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 400 H680 a22 22 0 0 1 0 44 H120 a22 22 0 0 0 0 44 H680" opacity="0.9"/>
+  </g>
+  <g fill="none" stroke="#ffb27a" stroke-width="10" stroke-linecap="round">
+    <path d="M250 320 q-22 -30 0 -60 q22 -30 0 -60"/>
+    <path d="M400 320 q-22 -30 0 -60 q22 -30 0 -60"/>
+    <path d="M550 320 q-22 -30 0 -60 q22 -30 0 -60"/>
+  </g>
+  <text x="400" y="120" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" fill="#ffffff">Schluter</text>
+  <text x="400" y="170" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" fill="#f26b21">DITRA-HEAT</text>
+</svg>
